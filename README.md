@@ -13,17 +13,25 @@ cpp_testing/
 │   ├── test_exe          # Compiled executable
 │   └── README.md         # Basic example documentation
 │
-├── make_cmake_example/    # Advanced build systems demonstration
+├── make_example/          # Make build system demonstration
 │   ├── include/          # Header files directory
 │   │   └── calculator.hpp
 │   ├── src/              # Source files directory
 │   │   ├── main.cpp
 │   │   └── calculator.cpp
 │   ├── build/            # Build directory (generated)
-│   ├── Makefile          # Traditional Make build file
+│   ├── Makefile          # Make build configuration
+│   └── README.md         # Make build system guide
+│
+├── cmake_example/         # CMake build system demonstration
+│   ├── include/          # Header files directory
+│   │   └── calculator.hpp
+│   ├── src/              # Source files directory
+│   │   ├── main.cpp
+│   │   └── calculator.cpp
+│   ├── build/            # Build directory (generated)
 │   ├── CMakeLists.txt    # CMake configuration
-│   ├── build_demo.sh     # Script to demonstrate both build systems
-│   └── README.md         # Comprehensive build systems guide
+│   └── README.md         # CMake build system guide
 │
 └── README.md             # This file
 ```
@@ -35,10 +43,15 @@ cpp_testing/
 - **Concepts**: Basic C++ compilation, headers, linking
 - **Method**: Manual compilation with g++
 
-### 2. Advance to Build Systems
-- **Location**: `make_cmake_example/`
-- **Concepts**: Make, CMake, project organization, build automation
-- **Method**: Automated build systems
+### 2. Learn Make Build System
+- **Location**: `make_example/`
+- **Concepts**: Traditional Make, Makefiles, dependency tracking
+- **Method**: Automated builds with Make
+
+### 3. Explore CMake Build System
+- **Location**: `cmake_example/`
+- **Concepts**: Modern CMake, cross-platform builds, IDE integration
+- **Method**: Modern build automation with CMake
 
 ## 🚀 Quick Start
 
@@ -50,20 +63,34 @@ g++ -o test_exe main.cpp math_utils.cpp
 ./test_exe
 ```
 
-### Make & CMake Example
+### Make Example
 ```bash
-cd make_cmake_example/
+cd make_example/
 
-# Try the automated demo script
-./build_demo.sh
+# Build with Make
+make
 
-# Or build manually with Make:
-make && make run
+# Run the program
+make run
 
-# Or build manually with CMake:
+# See all available targets
+make help
+```
+
+### CMake Example
+```bash
+cd cmake_example/
+
+# Configure and build
 mkdir build && cd build
-cmake .. && cmake --build .
+cmake ..
+cmake --build .
+
+# Run the program
 ./bin/calculator
+
+# Or use CMake target (from build directory)
+cmake --build . --target run
 ```
 
 ## 📚 Key Learning Objectives
@@ -74,13 +101,17 @@ cmake .. && cmake --build .
 - Manual compilation process
 - Linking multiple source files
 
-### From Make/CMake Example:
-- Why build systems are needed
-- Traditional Make vs modern CMake
-- Cross-platform development
-- Dependency management
-- Build automation
-- Project scaling considerations
+### From Make Example:
+- Traditional Unix/Linux build automation
+- Makefile syntax and rules
+- Dependency tracking and incremental builds
+- Direct compiler control
+
+### From CMake Example:
+- Modern cross-platform build systems
+- High-level build configuration
+- Automatic dependency detection
+- IDE integration and project generation
 
 ## 🔧 Prerequisites
 
@@ -94,28 +125,45 @@ cmake .. && cmake --build .
 ## 💡 Why This Progression?
 
 1. **Manual Compilation First**: Understand what's happening under the hood
-2. **Build Systems Second**: Appreciate why automation is crucial
-3. **Compare Tools**: Make informed decisions about which tool to use
+2. **Make Second**: Learn traditional build automation
+3. **CMake Third**: Experience modern build systems
+4. **Compare All Three**: Make informed decisions about which tool to use
+
+## 🆚 Build System Comparison
+
+| Feature | Manual | Make | CMake |
+|---------|--------|------|--------|
+| **Simplicity** | Very simple | Medium | Complex setup |
+| **Automation** | None | High | Very high |
+| **Cross-platform** | No | Limited | Excellent |
+| **IDE support** | None | Limited | Excellent |
+| **Scalability** | Poor | Good | Excellent |
+| **Learning curve** | Easy | Medium | Steep |
 
 ## 🎓 Next Steps After This Tutorial
 
-1. **Explore Advanced CMake Features**:
+1. **Explore Advanced Make Features**:
+   - Pattern rules and automatic variables
+   - Conditional compilation
+   - Recursive makefiles
+
+2. **Learn Advanced CMake Features**:
    - External libraries (find_package)
    - Custom targets and commands
    - Testing frameworks integration
    - Packaging (CPack)
 
-2. **Learn About Package Managers**:
+3. **Learn About Package Managers**:
    - Conan
    - vcpkg
    - Hunter
 
-3. **Continuous Integration**:
+4. **Continuous Integration**:
    - GitHub Actions
    - Travis CI
    - Jenkins
 
-4. **Advanced Build Concepts**:
+5. **Advanced Build Concepts**:
    - Cross-compilation
    - Static vs dynamic linking
    - Profile-guided optimization
